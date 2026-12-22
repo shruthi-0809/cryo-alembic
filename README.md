@@ -19,3 +19,4 @@ Open `index.html` in a modern browser, or serve this folder with any static file
 - Use the music and settings controls to adjust ambience, interface tones, and motion.
 
 Level completion, high scores, achievements, and preferences are saved in browser local storage when available.
+- Update 1
