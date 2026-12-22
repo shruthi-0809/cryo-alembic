@@ -1,0 +1,21 @@
+# CRYO ALEMBIC
+
+A quiet, browser-based alchemical adventure set in a frozen observatory. Level 01, **Frozen Beginnings**, is a pipe-routing puzzle: rotate five frost valves to carry vapor from its spring to the elixir flask. Complete it to unlock Level 04, **The Dual Elixir**, a twin-circuit challenge with two supplies, independent elixir standards, and timed frost fractures.
+
+## Run locally
+
+Open `index.html` in a modern browser, or serve this folder with any static file server. No build step or external runtime dependency is required.
+
+## Controls
+
+- Choose **Begin your expedition** or a chamber in **Choose a chamber**.
+- Read the three-step field guide, then tap or click valves to turn them clockwise and route the vapor.
+- Watch the fracture warnings and flask temperature; use the two coolant charges to keep the elixir from boiling.
+- Complete the vapor route and condensation before time or pressure runs out.
+- In **The Dual Elixir**, route each five-valve circuit separately, isolate either spring while repairing, and cool each flask to its own temperature limit. Both elixirs must meet their purity standards before time expires.
+- Use the pause, restart, and help controls at any time during an expedition.
+- Press **Escape** from any screen to return to the observatory.
+- Press **Escape** during an expedition to pause or resume it.
+- Use the music and settings controls to adjust ambience, interface tones, and motion.
+
+Level completion, high scores, achievements, and preferences are saved in browser local storage when available.

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07121f">
+  <meta name="description" content="Enter the Cryo Alembic, a quiet world of glacial mysteries and alchemical discovery.">
+  <title>CRYO ALEMBIC — The Quiet Alchemy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="world" id="world">
+    <div class="world__aurora" aria-hidden="true"></div>
+    <div class="world__architecture" aria-hidden="true">
+      <div class="arch arch--left"></div>
+      <div class="arch arch--right"></div>
+      <div class="world__horizon"></div>
+    </div>
+    <canvas class="particle-canvas" id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="world__vignette" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="wordmark" href="#home" data-route="home" aria-label="Cryo Alembic home">
+        <span class="wordmark__sigil" aria-hidden="true">✧</span>
+        <span>CRYO <i>ALEMBIC</i></span>
+      </a>
+      <div class="topbar__right">
+        <span class="chapter-label"><span class="status-dot"></span> THE NORTHERN OBSERVATORY</span>
+        <button class="sound-toggle" id="music-toggle" type="button" aria-label="Turn music on" aria-pressed="false">
+          <span class="sound-toggle__icon" aria-hidden="true">♫</span><span class="sound-toggle__text">MUSIC OFF</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="screen-stack" id="screen-stack">
+      <section class="screen screen--home is-active" data-screen="home" aria-labelledby="home-title">
+        <div class="home-copy">
+          <p class="eyebrow"><span class="eyebrow__line"></span> AN ALPINE TALE OF ALCHEMY <span class="eyebrow__line"></span></p>
+          <h1 id="home-title">CRYO <span>ALEMBIC</span></h1>
+          <p class="home-copy__subtitle">Where the cold keeps its secrets.</p>
+          <p class="home-copy__description">Beneath a sky caught between seasons, an ancient observatory waits.<br class="desktop-break"> Listen closely. The ice remembers everything.</p>
+          <nav class="main-menu" aria-label="Main menu">
+            <button class="menu-button menu-button--primary" data-action="play" type="button">
+              <span class="menu-button__glyph" aria-hidden="true">✧</span><span>Begin your expedition</span><span class="menu-button__arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="menu-button" data-route="levels" type="button"><span class="menu-button__glyph" aria-hidden="true">◇</span><span>Choose a chamber</span><span class="menu-button__arrow" aria-hidden="true">↗</span></button>
+            <button class="menu-button" data-route="howto" type="button"><span class="menu-button__glyph" aria-hidden="true">⌘</span><span>Field notes</span><span class="menu-button__arrow" aria-hidden="true">↗</span></button>
+            <button class="menu-button" data-route="achievements" type="button"><span class="menu-button__glyph" aria-hidden="true">✳</span><span>Discoveries</span><span class="menu-button__arrow" aria-hidden="true">↗</span></button>
+            <button class="menu-button" data-route="settings" type="button"><span class="menu-button__glyph" aria-hidden="true">⚙</span><span>Observatory settings</span><span class="menu-button__arrow" aria-hidden="true">↗</span></button>
+          </nav>
+          <div class="home-copy__footnote"><span class="footnote-rule"></span> A QUIET ADVENTURE IN THE FROST <span class="footnote-rule"></span></div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="moon-halo"></div><div class="moon"></div>
+          <div class="hero-constellation constellation-a">✦ <i></i> ·</div>
+          <div class="hero-constellation constellation-b">· <i></i> ✦</div>
+          <div class="floating-shard shard-one"></div><div class="floating-shard shard-two"></div><div class="floating-shard shard-three"></div>
+          <div class="hero-crystal">
+            <div class="crystal-aura"></div>
+            <svg viewBox="0 0 220 360" role="presentation">
+              <defs>
+                <linearGradient id="crystalFill" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ecffff" stop-opacity=".94"/><stop offset=".34" stop-color="#8ae7fa" stop-opacity=".72"/><stop offset=".72" stop-color="#687de5" stop-opacity=".47"/><stop offset="1" stop-color="#c5a4ff" stop-opacity=".78"/></linearGradient>
+                <linearGradient id="crystalEdge" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#75ddf3" stop-opacity=".18"/></linearGradient>
+                <filter id="crystalGlow"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path d="M111 14 178 82 195 203 139 328 91 345 29 251 19 124 54 62Z" fill="url(#crystalFill)" stroke="url(#crystalEdge)" stroke-width="2" filter="url(#crystalGlow)"/>
+              <path d="m111 14 4 175 63-107M115 189 19 124m96 65 80 14m-80-14-24 156m24-156 48 139m-48-139L29 251m86-62 63 139" fill="none" stroke="#e5ffff" stroke-opacity=".62" stroke-width="1.5"/>
+              <path d="m111 14 4 175-96-65 35-62Zm4 175 80 14-56 125Zm0 0-24 156-62-94Zm0 0 48 139-72 17Z" fill="#c8f7ff" fill-opacity=".12"/>
+              <path d="m62 78 26 10m53 128 23 10m-91 39 15 24" stroke="white" stroke-opacity=".86" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="crystal-orbit crystal-orbit--one"></span><span class="crystal-orbit crystal-orbit--two"></span>
+          </div>
+          <div class="hero-caption"><span class="hero-caption__star">✧</span><span>THE FIRST CRYSTAL<br><small>LISTEN FOR ITS SONG</small></span></div>
+        </div>
+        <div class="home-side-note">A STORY WRITTEN IN ICE <span>—</span> EST. THE LONG WINTER</div>
+      </section>
+
+      <section class="screen content-screen" data-screen="levels" aria-labelledby="levels-title" hidden>
+        <div class="panel-heading"><p class="eyebrow"><span class="eyebrow__line"></span> THE ATLAS OF FROST</p><h2 id="levels-title">Choose a chamber</h2><p>Each room holds a different memory of the mountain.</p></div>
+        <div class="level-grid" id="level-grid"></div>
+        <button class="back-link" data-route="home" type="button">← Return to the observatory</button>
+      </section>
+
+      <section class="screen content-screen" data-screen="howto" aria-labelledby="howto-title" hidden>
+        <div class="panel-heading"><p class="eyebrow"><span class="eyebrow__line"></span> NOTES FROM THE FIELD</p><h2 id="howto-title">Listen to the ice</h2><p>A little patience is the most useful instrument.</p></div>
+        <div class="notes-grid">
+          <article class="note-card"><span class="note-card__number">I</span><span class="note-card__icon">✧</span><h3>Turn the frost valves</h3><p>Tap or click each valve to rotate it. Align the ports to guide vapor from its spring to the waiting flask.</p></article>
+          <article class="note-card"><span class="note-card__number">II</span><span class="note-card__icon">◇</span><h3>Balance each circuit</h3><p>In the Dual Elixir, manage the cyan and amber supplies independently. Isolate a spring while repairing its route.</p></article>
+          <article class="note-card"><span class="note-card__number">III</span><span class="note-card__icon">⌁</span><h3>Protect the distillate</h3><p>Watch purity, temperature, pressure, and time. Cool each flask when needed, and clear a fracture warning before it expires.</p></article>
+        </div>
+        <div class="controls-note"><span class="controls-note__label">FIELD CONTROLS</span><span><kbd>CLICK</kbd> Rotate a valve</span><span><kbd>ESC</kbd> Pause or resume</span><span><kbd>TOUCH</kbd> Tap to interact</span></div>
+        <button class="back-link" data-route="home" type="button">← Return to the observatory</button>
+      </section>
+
+      <section class="screen content-screen" data-screen="achievements" aria-labelledby="achievements-title" hidden>
+        <div class="panel-heading"><p class="eyebrow"><span class="eyebrow__line"></span> A NATURALIST'S JOURNAL</p><h2 id="achievements-title">Discoveries</h2><p>Small wonders, carefully kept.</p></div>
+        <div class="journal-card" id="journal-card"></div>
+        <button class="back-link" data-route="home" type="button">← Return to the observatory</button>
+      </section>
+
+      <section class="screen content-screen" data-screen="settings" aria-labelledby="settings-title" hidden>
+        <div class="panel-heading"><p class="eyebrow"><span class="eyebrow__line"></span> OBSERVATORY SYSTEMS</p><h2 id="settings-title">Settings</h2><p>Make yourself at home in the long winter.</p></div>
+        <div class="settings-card">
+          <div class="settings-row"><div><h3>Ambient score</h3><p>A soft, original soundscape for the observatory.</p></div><button class="switch" id="settings-music" type="button" role="switch" aria-checked="false"><span></span><b>Off</b></button></div>
+          <div class="settings-row"><div><h3>Interface sounds</h3><p>Gentle tones for discoveries and interactions.</p></div><button class="switch" id="settings-sound" type="button" role="switch" aria-checked="true"><span></span><b>On</b></button></div>
+          <div class="settings-row"><div><h3>Reduced motion</h3><p>Lower the movement of snow and ambient effects.</p></div><button class="switch" id="settings-motion" type="button" role="switch" aria-checked="false"><span></span><b>Off</b></button></div>
+        </div>
+        <button class="back-link" data-route="home" type="button">← Return to the observatory</button>
+      </section>
+
+      <section class="screen content-screen game-screen" data-screen="game" aria-labelledby="game-title" hidden>
+        <div class="game-topline">
+          <button class="back-link back-link--game" data-action="leave-game" type="button">← Leave chamber</button>
+          <div class="game-heading"><span class="game-chapter" id="game-chapter"></span><h2 id="game-title">Frozen Beginnings</h2></div>
+          <div class="game-controls" aria-label="Game controls">
+            <button class="game-control" data-game-action="help" type="button" aria-label="Open field guide" title="Field guide">?</button>
+            <button class="game-control" data-game-action="restart" type="button" aria-label="Restart level" title="Restart">↻</button>
+            <button class="game-control game-control--pause" data-game-action="pause" type="button" aria-label="Pause game" title="Pause">Ⅱ</button>
+          </div>
+        </div>
+        <div class="game-hud" aria-label="Expedition status">
+          <div class="hud-stat hud-stat--score"><span class="hud-stat__label">SCORE</span><strong id="game-score">00000</strong><small id="game-best">BEST —</small></div>
+          <div class="hud-stat hud-stat--timer"><span class="hud-stat__label">TIME REMAINING</span><strong id="game-timer">01:15</strong><small id="timer-note">KEEP THE PRESSURE STEADY</small></div>
+          <div class="hud-stat hud-stat--meter hud-stat--single"><div class="hud-stat__line"><span class="hud-stat__label">ELIXIR PURITY</span><strong id="purity-value">100%</strong></div><div class="meter-track"><span class="meter-fill meter-fill--purity" id="purity-fill"></span></div><small>KEEP THE FROST OUT</small></div>
+          <div class="hud-stat hud-stat--meter hud-stat--temperature hud-stat--single"><div class="hud-stat__line"><span class="hud-stat__label">FLASK TEMPERATURE</span><strong id="temperature-value">66°</strong></div><div class="meter-track"><span class="meter-fill meter-fill--temperature" id="temperature-fill"></span></div><small id="temperature-note">COOL BELOW 100°</small></div>
+          <div class="hud-stat hud-stat--dual" id="dual-cyan-hud" hidden>
+            <div class="dual-hud-heading"><span class="channel-mark channel-mark--cyan"></span><span class="hud-stat__label">CHUTE A · CYAN</span></div>
+            <div class="dual-hud-meter"><span>PURITY <b id="dual-cyan-purity">100%</b></span><div class="meter-track"><i class="meter-fill meter-fill--purity" id="dual-cyan-purity-fill"></i></div></div>
+            <div class="dual-hud-meter"><span>TEMP <b id="dual-cyan-temperature">38°</b></span><div class="meter-track"><i class="meter-fill meter-fill--temperature" id="dual-cyan-temperature-fill"></i></div></div>
+          </div>
+          <div class="hud-stat hud-stat--dual" id="dual-amber-hud" hidden>
+            <div class="dual-hud-heading"><span class="channel-mark channel-mark--amber"></span><span class="hud-stat__label">CHUTE B · AMBER</span></div>
+            <div class="dual-hud-meter"><span>PURITY <b id="dual-amber-purity">100%</b></span><div class="meter-track"><i class="meter-fill meter-fill--purity" id="dual-amber-purity-fill"></i></div></div>
+            <div class="dual-hud-meter"><span>TEMP <b id="dual-amber-temperature">46°</b></span><div class="meter-track"><i class="meter-fill meter-fill--temperature" id="dual-amber-temperature-fill"></i></div></div>
+          </div>
+        </div>
+        <div class="game-layout">
+          <aside class="game-copy">
+            <p class="eyebrow"><span class="eyebrow__line"></span> LEVEL 01 <span class="eyebrow__line"></span></p>
+            <h3>Route the vapor</h3>
+            <p class="game-description" id="game-description">Five frost valves stand between the vapor spring and the waiting flask. Find the path through the ice.</p>
+            <div class="objective objective--game"><span class="objective__icon">✧</span><div><strong id="objective-title">Connect the spring to the flask</strong><small id="objective-copy">Rotate all five valves until their ports align.</small></div></div>
+            <div class="valve-progress"><span class="valve-progress__label">VALVES ALIGNED</span><span id="valve-count">0 / 5</span></div>
+            <div class="pressure-status" id="pressure-status" aria-live="polite"><i></i><span id="pressure-copy">Pressure stable</span></div>
+            <button class="cool-button" id="cool-button" type="button"><span class="cool-button__icon">❄</span><span><b>Release coolant</b><small id="coolant-count">2 charges · −22°</small></span><span class="cool-button__key">COOL</span></button>
+            <p class="game-hint"><span>FIELD TIP</span> Follow the vapor. A cracked line means a valve is still turned away from the route.</p>
+          </aside>
+          <div class="pipe-laboratory" id="pipe-laboratory">
+            <div class="pipe-stage" id="pipe-stage" aria-label="Interactive frost valve network">
+              <svg class="pipe-svg" viewBox="0 0 700 430" role="presentation" aria-hidden="true">
+                <defs>
+                  <filter id="pipe-glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  <linearGradient id="glass-light" x1="0" x2="1"><stop stop-color="#7ed9f0" stop-opacity=".12"/><stop offset=".5" stop-color="#dcffff" stop-opacity=".45"/><stop offset="1" stop-color="#a8adff" stop-opacity=".13"/></linearGradient>
+                </defs>
+                <path class="pipe-bed" d="M60 215H190V330H320H450V215H592"/>
+                <path class="pipe-inner" d="M60 215H190V330H320H450V215H592"/>
+                <path class="pipe-branch" d="M320 330V250M450 330H550V370"/>
+                <path class="pipe-flow" data-edge="0" pathLength="100" d="M60 215H190"/>
+                <path class="pipe-flow" data-edge="1" pathLength="100" d="M190 215V330"/>
+                <path class="pipe-flow" data-edge="2" pathLength="100" d="M190 330H320"/>
+                <path class="pipe-flow" data-edge="3" pathLength="100" d="M320 330H450"/>
+                <path class="pipe-flow" data-edge="4" pathLength="100" d="M450 330V215"/>
+                <path class="pipe-flow" data-edge="5" pathLength="100" d="M450 215H592"/>
+                <path class="pipe-spark" d="M67 215H184M196 221V324M197 336H314M326 336H444M456 324V221M462 209H585"/>
+                <g class="fracture-marker" id="fracture-one" transform="translate(320 250)">
+                  <circle class="fracture-ring" r="15"/><path class="fracture-crack" d="M2-12 -2-3 4 0 -3 10 1 4"/>
+                </g>
+                <g class="fracture-marker fracture-marker--lower" id="fracture-two" transform="translate(550 370)">
+                  <circle class="fracture-ring" r="12"/><path class="fracture-crack" d="M2-9 -2-2 3 1 -2 8"/>
+                </g>
+                <path class="board-engraving" d="M26 76H674M26 390H674"/>
+                <circle class="board-star" cx="118" cy="76" r="2"/><circle class="board-star" cx="582" cy="390" r="2"/>
+              </svg>
+              <div class="network-source" aria-label="Vapor source"><span class="source-core"></span><small>VAPOR<br>SPRING</small></div>
+              <div class="valve-layer" id="valve-layer"></div>
+              <div class="network-flask" id="network-flask" aria-label="Elixir flask">
+                <svg viewBox="0 0 100 135" role="img" aria-label="Condensation flask filling with blue elixir">
+                  <defs><clipPath id="flask-clip"><path d="M39 7H61V39C61 49 79 58 82 73V112Q82 123 70 123H30Q18 123 18 112V73C21 58 39 49 39 39Z"/></clipPath></defs>
+                  <path class="flask-liquid" id="flask-liquid" clip-path="url(#flask-clip)" x="18" y="123" width="64" height="0" d="M18 123H82V123H18Z"/>
+                  <path class="flask-outline" d="M39 7H61V39C61 49 79 58 82 73V112Q82 123 70 123H30Q18 123 18 112V73C21 58 39 49 39 39Z"/>
+                  <path class="flask-neckline" d="M39 19H61M21 88Q50 82 79 88"/>
+                  <path class="flask-shine" d="M28 75Q31 62 41 57"/>
+                </svg>
+                <span id="condensation-label">EMPTY</span>
+              </div>
+              <div class="board-legend"><span><i class="legend-dot legend-dot--vapor"></i> VAPOR ROUTE</span><span><i class="legend-dot legend-dot--fracture"></i> FROST FRACTURE</span></div>
+              <div class="pipe-board-glow" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+          <div class="dual-game-layout" id="dual-game-layout" hidden>
+            <aside class="game-copy dual-copy">
+              <p class="eyebrow"><span class="eyebrow__line"></span> LEVEL 04 · TWIN-FROST REFINERY</p>
+              <h3>Balance the twins</h3>
+              <p class="game-description">Two volatile springs, two separate elixirs. Route each vapor through its own five-valve circuit, then manage the supplies before the fractures count down.</p>
+              <div class="dual-requirements">
+                <div class="dual-requirement dual-requirement--cyan"><b>CHUTE A · CYAN ELIXIR</b><span>Purity ≥ 78% <i>·</i> Flask ≤ 72°</span></div>
+                <div class="dual-requirement dual-requirement--amber"><b>CHUTE B · AMBER ELIXIR</b><span>Purity ≥ 86% <i>·</i> Flask ≤ 64°</span></div>
+              </div>
+              <div class="dual-channel-controls">
+                <div class="dual-channel-control dual-channel-control--cyan">
+                  <span class="channel-mark channel-mark--cyan"></span><span class="dual-channel-name"><b>Cyan supply</b><small id="dual-cyan-supply-status">FEEDING</small></span>
+                  <button class="supply-toggle is-on" data-dual-supply="cyan" id="dual-cyan-supply" type="button" aria-pressed="true">ON</button>
+                  <button class="dual-cool-button" data-dual-cool="cyan" id="dual-cyan-cool" type="button" aria-label="Cool the cyan flask">❄ <small id="dual-cyan-coolant">2</small></button>
+                </div>
+                <div class="dual-channel-control dual-channel-control--amber">
+                  <span class="channel-mark channel-mark--amber"></span><span class="dual-channel-name"><b>Amber supply</b><small id="dual-amber-supply-status">FEEDING</small></span>
+                  <button class="supply-toggle is-on" data-dual-supply="amber" id="dual-amber-supply" type="button" aria-pressed="true">ON</button>
+                  <button class="dual-cool-button" data-dual-cool="amber" id="dual-amber-cool" type="button" aria-label="Cool the amber flask">❄ <small id="dual-amber-coolant">2</small></button>
+                </div>
+              </div>
+              <div class="dual-pressure-readout"><i></i><span id="dual-pressure-copy">Both circuits are pressurized. Align the valves or isolate a supply.</span></div>
+              <p class="game-hint"><span>REFINERY NOTE</span> You may isolate one spring while repairing its route. Each chute has its own purity, temperature, coolant, and fracture timer.</p>
+            </aside>
+            <div class="pipe-laboratory dual-laboratory" id="dual-laboratory">
+              <div class="dual-pipe-stage" id="dual-pipe-stage" aria-label="Dual vapor routing board">
+                <svg class="dual-pipe-svg" viewBox="0 0 720 480" role="presentation" aria-hidden="true">
+                  <defs>
+                    <filter id="dual-cyan-glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                    <filter id="dual-amber-glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  </defs>
+                  <path class="dual-pipe-bed dual-pipe-bed--cyan" d="M48 75H160V190H285H410V75H563"/>
+                  <path class="dual-pipe-bed dual-pipe-bed--amber" d="M48 405H160V290H285H410V405H563"/>
+                  <path class="dual-pipe-inner" d="M48 75H160V190H285H410V75H563M48 405H160V290H285H410V405H563"/>
+                  <path class="dual-pipe-branch" d="M285 190V145M410 290V335"/>
+                  <path class="dual-pipe-flow dual-pipe-flow--cyan" data-dual-edge="cyan-0" pathLength="100" d="M48 75H160"/>
+                  <path class="dual-pipe-flow dual-pipe-flow--cyan" data-dual-edge="cyan-1" pathLength="100" d="M160 75V190"/>
+                  <path class="dual-pipe-flow dual-pipe-flow--cyan" data-dual-edge="cyan-2" pathLength="100" d="M160 190H285"/>
+                  <path class="dual-pipe-flow dual-pipe-flow--cyan" data-dual-edge="cyan-3" pathLength="100" d="M285 190H410"/>
+                  <path class="dual-pipe-flow dual-pipe-flow--cyan" data-dual-edge="cyan-4" pathLength="100" d="M410 190V75"/>
+                  <path class="dual-pipe-flow dual-pipe-flow--cyan" data-dual-edge="cyan-5" pathLength="100" d="M410 75H563"/>
+                  <path class="dual-pipe-flow dual-pipe-flow--amber" data-dual-edge="amber-0" pathLength="100" d="M48 405H160"/>
+                  <path class="dual-pipe-flow dual-pipe-flow--amber" data-dual-edge="amber-1" pathLength="100" d="M160 405V290"/>
+                  <path class="dual-pipe-flow dual-pipe-flow--amber" data-dual-edge="amber-2" pathLength="100" d="M160 290H285"/>
+                  <path class="dual-pipe-flow dual-pipe-flow--amber" data-dual-edge="amber-3" pathLength="100" d="M285 290H410"/>
+                  <path class="dual-pipe-flow dual-pipe-flow--amber" data-dual-edge="amber-4" pathLength="100" d="M410 290V405"/>
+                  <path class="dual-pipe-flow dual-pipe-flow--amber" data-dual-edge="amber-5" pathLength="100" d="M410 405H563"/>
+                  <g class="dual-fracture" id="dual-fracture-cyan" transform="translate(285 145)"><circle r="13"/><path d="M2-10 -2-2 3 1 -2 9"/></g>
+                  <g class="dual-fracture dual-fracture--amber" id="dual-fracture-amber" transform="translate(410 335)"><circle r="13"/><path d="M1-10 -3-2 3 1 -2 9"/></g>
+                  <path class="dual-board-engraving" d="M22 65H695M22 425H695"/>
+                  <circle class="dual-board-star" cx="105" cy="65" r="2"/><circle class="dual-board-star" cx="640" cy="425" r="2"/>
+                </svg>
+                <div class="dual-source dual-source--cyan" aria-label="Cyan vapor spring"><i></i><small>CYAN<br>SPRING</small></div>
+                <div class="dual-source dual-source--amber" aria-label="Amber vapor spring"><i></i><small>AMBER<br>SPRING</small></div>
+                <div class="dual-valve-layer" id="dual-valve-layer"></div>
+                <div class="dual-output dual-output--cyan" aria-label="Cyan output chute">
+                  <svg viewBox="0 0 100 200" role="img" aria-label="Cyan elixir chute"><defs><clipPath id="dual-cyan-flask-clip"><path d="M24 96H52V121C52 131 68 139 70 152V181Q70 190 60 190H40Q30 190 30 181V152C32 139 48 131 48 121Z"/></clipPath></defs><path class="dual-flask-liquid dual-flask-liquid--cyan" id="dual-cyan-liquid" clip-path="url(#dual-cyan-flask-clip)" d="M30 190H70V190H30Z"/><path class="dual-flask-outline dual-flask-outline--cyan" d="M24 96H52V121C52 131 68 139 70 152V181Q70 190 60 190H40Q30 190 30 181V152C32 139 48 131 48 121Z"/><path class="dual-flask-shine" d="M35 149Q38 139 45 136"/></svg>
+                  <span>CHUTE A</span><small id="dual-cyan-fill">0%</small>
+                </div>
+                <div class="dual-output dual-output--amber" aria-label="Amber output chute">
+                  <svg viewBox="0 0 100 200" role="img" aria-label="Amber elixir chute"><defs><clipPath id="dual-amber-flask-clip"><path d="M24 96H52V121C52 131 68 139 70 152V181Q70 190 60 190H40Q30 190 30 181V152C32 139 48 131 48 121Z"/></clipPath></defs><path class="dual-flask-liquid dual-flask-liquid--amber" id="dual-amber-liquid" clip-path="url(#dual-amber-flask-clip)" d="M30 190H70V190H30Z"/><path class="dual-flask-outline dual-flask-outline--amber" d="M24 96H52V121C52 131 68 139 70 152V181Q70 190 60 190H40Q30 190 30 181V152C32 139 48 131 48 121Z"/><path class="dual-flask-shine" d="M35 149Q38 139 45 136"/></svg>
+                  <span>CHUTE B</span><small id="dual-amber-fill">0%</small>
+                </div>
+                <div class="dual-route-label dual-route-label--cyan">CIRCUIT A <i>—</i> CRYO DISTILLATE</div>
+                <div class="dual-route-label dual-route-label--amber">CIRCUIT B <i>—</i> LUNAR INFUSION</div>
+              </div>
+        </div>
+            </div>
+          </div>
+        <div class="game-overlay" id="tutorial-overlay" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" hidden>
+          <div class="game-dialog game-dialog--tutorial">
+            <span class="dialog-sigil">✧</span><p class="eyebrow">FIELD GUIDE <span id="tutorial-step-label">01 / 03</span></p>
+            <h3 id="tutorial-title">Turn the frost valves</h3><p class="dialog-copy" id="tutorial-copy"></p>
+            <div class="tutorial-progress" id="tutorial-progress"><i class="is-current"></i><i></i><i></i></div>
+            <div class="dialog-actions"><button class="dialog-button dialog-button--quiet" id="tutorial-previous" type="button">← Previous</button><button class="dialog-button" id="tutorial-next" type="button">Next note →</button><button class="dialog-button dialog-button--primary" id="tutorial-start" type="button" hidden>Begin the experiment ✧</button></div>
+          </div>
+        </div>
+        <div class="game-overlay" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+          <div class="game-dialog">
+            <span class="dialog-sigil">Ⅱ</span><p class="eyebrow">EXPEDITION PAUSED</p><h3 id="pause-title">Take a breath.</h3><p class="dialog-copy">The vapor waits while you gather your thoughts.</p>
+            <div class="dialog-actions dialog-actions--stack"><button class="dialog-button dialog-button--primary" data-game-action="resume" type="button">Resume expedition</button><button class="dialog-button" data-game-action="help" type="button">Open field guide</button><button class="dialog-button" data-game-action="restart" type="button">Restart level</button><button class="dialog-button dialog-button--quiet" data-action="leave-game" type="button">Return to atlas</button></div>
+          </div>
+        </div>
+        <div class="game-overlay" id="result-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+          <div class="game-dialog game-dialog--result">
+            <span class="dialog-sigil" id="result-sigil">✧</span><p class="eyebrow" id="result-kicker">EXPERIMENT COMPLETE</p><h3 id="result-title">A new beginning.</h3><p class="dialog-copy" id="result-copy"></p>
+            <div class="result-stars" id="result-stars" aria-label="0 stars"><span>★</span><span>★</span><span>★</span></div>
+            <div class="result-score"><span>FINAL SCORE</span><strong id="result-score">00000</strong><small id="result-best"></small></div>
+            <div class="dialog-actions"><button class="dialog-button dialog-button--primary" data-game-action="restart" type="button">Try again ↻</button><button class="dialog-button dialog-button--quiet" data-action="leave-game" type="button">Return to atlas</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer class="footer"><span>© CRYO ALEMBIC</span><span class="footer__center"><i></i> MADE FOR THE LONG WINTER <i></i></span><span>VOL. I <b>·</b> THE FIRST THAW</span></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
+  <script src="audio.js"></script>
+  <script src="particles.js"></script>
+  <script src="levels.js"></script>
+  <script src="ui.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
