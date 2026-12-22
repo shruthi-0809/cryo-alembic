@@ -30,3 +30,5 @@ Level completion, high scores, achievements, and preferences are saved in browse
 - Update 5
 
 - Update 6
+
+- Update 7
