@@ -28,7 +28,8 @@
       var unlocked = !level.requires || progress.completedLevels.indexOf(level.requires) !== -1;
       var status = !unlocked ? "LOCKED · COMPLETE LEVEL 01" : completed ? "RESONANCE RECORDED" : "CHAMBER OPEN";
       var action = !unlocked ? "LOCKED" : "ENTER CHAMBER ↗";
-      return '<button class="level-card' + (unlocked ? "" : " is-locked") + '" type="button" data-level="' + level.id + '" style="--level-hue:' + level.hue + '"' + (unlocked ? "" : " disabled") + '><span class="level-card__number">' + level.number + '</span><span class="level-card__symbol">' + level.symbol + '</span><span class="level-card__status">' + status + '</span><strong>' + level.name + '</strong><small>' + level.subtitle + (best ? " · BEST " + best : "") + '</small><span class="level-card__arrow">' + action + '</span></button>';
+      var accessibleLabel = "Level " + level.number + ", " + level.name + ". " + status + ". " + level.subtitle + (best ? ". Best score " + best + "." : "");
+      return '<button class="level-card' + (unlocked ? "" : " is-locked") + '" type="button" data-level="' + level.id + '" aria-label="' + accessibleLabel + '" style="--level-hue:' + level.hue + '"' + (unlocked ? "" : " disabled") + '><span class="level-card__number" aria-hidden="true">' + level.number + '</span><span class="level-card__symbol" aria-hidden="true">' + level.symbol + '</span><span class="level-card__status" aria-hidden="true">' + status + '</span><strong>' + level.name + '</strong><small>' + level.subtitle + (best ? " · BEST " + best : "") + '</small><span class="level-card__arrow" aria-hidden="true">' + action + '</span></button>';
     }).join("");
     Array.prototype.forEach.call(grid.querySelectorAll("[data-level]"), function (button) {
       button.addEventListener("click", function () {
@@ -66,21 +67,33 @@
   }
 
   function navigate(name) {
-    var target = document.querySelector('[data-screen="' + name + '"]');
+    var target = document.querySelector('.screen[data-screen="' + name + '"]');
     if (!target || name === activeScreen) return;
     if (transitionTimer) window.clearTimeout(transitionTimer);
-    var previous = document.querySelector('[data-screen="' + activeScreen + '"]');
-    if (previous) previous.classList.remove("is-active");
+    var previous = document.querySelector('.screen[data-screen="' + activeScreen + '"]');
+    if (previous) {
+      previous.classList.remove("is-active");
+      previous.inert = true;
+    }
     screens.forEach(function (screen) {
       if (screen !== previous && screen !== target) {
         screen.classList.remove("is-active");
         screen.hidden = true;
+        screen.inert = true;
       }
     });
     activeScreen = name;
     target.hidden = false;
+    target.inert = false;
     window.requestAnimationFrame(function () {
       target.classList.add("is-active");
+      if (name !== "game") {
+        var heading = target.querySelector("h1, h2");
+        if (heading) {
+          heading.setAttribute("tabindex", "-1");
+          heading.focus();
+        }
+      }
     });
     transitionTimer = window.setTimeout(function () {
       screens.forEach(function (screen) {
@@ -131,6 +144,74 @@
     toastTimer = window.setTimeout(function () { toast.classList.remove("is-visible"); }, 2600);
   }
 
+  function getKeyboardItems(container) {
+    return Array.prototype.slice.call(container.querySelectorAll('button:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])')).filter(function (item) {
+      return item.getClientRects().length > 0 && !item.closest("[hidden], [inert], [aria-hidden='true']");
+    });
+  }
+
+  function moveDirectionalFocus(event) {
+    var activeScreenElement = document.querySelector('.screen[data-screen="' + activeScreen + '"]');
+    if (!activeScreenElement) return;
+    var dialog = activeScreen === "game" ? document.querySelector('[role="dialog"]:not([hidden])') : null;
+    var keyboardGroup = document.activeElement.closest("[data-keyboard-group]");
+    var keyboardGroupIsActive = keyboardGroup &&
+      (activeScreenElement.contains(keyboardGroup) || (dialog && dialog.contains(keyboardGroup)));
+    var scope = keyboardGroupIsActive ? keyboardGroup : dialog || activeScreenElement;
+    var items = getKeyboardItems(scope);
+    var currentIndex = items.indexOf(document.activeElement);
+    if (currentIndex === -1 || items.length < 2) return;
+
+    var currentRect = items[currentIndex].getBoundingClientRect();
+    var currentX = currentRect.left + currentRect.width / 2;
+    var currentY = currentRect.top + currentRect.height / 2;
+    var directions = {
+      ArrowUp: { x: 0, y: -1 },
+      ArrowDown: { x: 0, y: 1 },
+      ArrowLeft: { x: -1, y: 0 },
+      ArrowRight: { x: 1, y: 0 }
+    };
+    var direction = directions[event.key];
+    if (!direction) return;
+    var candidates = items.map(function (item, index) {
+      if (index === currentIndex) return null;
+      var rect = item.getBoundingClientRect();
+      var dx = rect.left + rect.width / 2 - currentX;
+      var dy = rect.top + rect.height / 2 - currentY;
+      var primary = dx * direction.x + dy * direction.y;
+      if (primary <= 0) return null;
+      var secondary = Math.abs(dx * direction.y - dy * direction.x);
+      return { item: item, score: primary + secondary * 2.5 };
+    }).filter(Boolean).sort(function (a, b) { return a.score - b.score; });
+
+    event.preventDefault();
+    if (candidates.length) {
+      candidates[0].item.focus();
+    } else {
+      var backwards = direction.x < 0 || direction.y < 0;
+      items[(currentIndex + (backwards ? items.length - 1 : 1)) % items.length].focus();
+    }
+  }
+
+  function keepDialogFocus(event) {
+    var gameScreen = document.querySelector('.screen[data-screen="game"]');
+    var dialog = gameScreen && gameScreen.classList.contains("is-active")
+      ? document.querySelector('[role="dialog"]:not([hidden])')
+      : null;
+    if (!dialog || event.key !== "Tab") return;
+    var items = getKeyboardItems(dialog);
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   document.addEventListener("click", function (event) {
     var routeButton = event.target.closest("[data-route]");
     if (routeButton) {
@@ -168,6 +249,10 @@
       window.CryoGame.handleEscape();
     } else if (event.key === "Escape" && activeScreen !== "home") {
       navigate("home");
+    } else if (event.key === "Tab") {
+      keepDialogFocus(event);
+    } else if (/^Arrow(Up|Down|Left|Right)$/.test(event.key) && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      moveDirectionalFocus(event);
     }
   });
 

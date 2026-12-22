@@ -22,7 +22,13 @@ body { overflow: hidden; background: var(--night); }
 button, a { font: inherit; }
 button { color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button:active:not(:disabled), a:active { filter: brightness(1.18); }
-button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #b5f7ff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #07121f, 0 0 16px rgba(145, 236, 248, .7);
+}
+.menu-button:focus-visible .menu-button__arrow { opacity: 1; transform: translateX(0); }
+.frost-valve:focus-visible { filter: drop-shadow(0 0 10px rgba(181, 247, 255, .95)); }
 
 .world {
   position: relative;
@@ -798,3 +804,58 @@ kbd { margin-right: 5px; padding: 3px 5px; border: 1px solid rgba(173, 219, 234,
 .is-reduced-motion .source-core,
 .is-reduced-motion .fracture-marker,
 .is-reduced-motion .result-stars span { animation: none !important; }
+
+.chapter-label,
+.home-copy__footnote,
+.hero-caption small,
+.footer,
+.panel-heading > p:last-child,
+.level-card__number,
+.level-card__status,
+.level-card small,
+.back-link,
+.note-card p,
+.settings-row p,
+.journal-entry p,
+.journal-entry__state,
+.switch,
+.game-chapter,
+.game-progress,
+.game-description,
+.objective small,
+.hud-stat__label,
+.hud-stat > small,
+.hud-stat--meter > small,
+.valve-progress,
+.pressure-status,
+.cool-button small,
+.cool-button__key,
+.game-hint,
+.valve-index,
+.network-flask > span,
+.board-legend,
+.dual-requirement span,
+.dual-channel-name small,
+.dual-pressure-readout,
+.dual-hud-meter,
+.dual-source small,
+.dual-output > span,
+.dual-route-label,
+.dialog-copy,
+.dialog-button--quiet,
+.result-score span,
+.result-score small {
+  color: #b7cbd4;
+}
+
+.home-copy__description,
+.menu-button:not(.menu-button--primary),
+.controls-note,
+.controls-note__label,
+kbd,
+.level-card__arrow,
+.note-card__number,
+.game-control,
+.dual-requirement b {
+  color: #c2d8e1;
+}

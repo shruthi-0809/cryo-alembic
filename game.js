@@ -73,6 +73,23 @@
   var frameRequest = null;
   var isFirstRun = false;
   var pauseButton = document.querySelector('[data-game-action="pause"]');
+  var dialogReturnFocus = null;
+
+  function focusDialog(overlay) {
+    if (!overlay.hidden) {
+      var firstAction = overlay.querySelector('button:not(:disabled):not([hidden])');
+      if (firstAction) firstAction.focus();
+    }
+  }
+
+  function restoreDialogFocus() {
+    if (dialogReturnFocus && document.contains(dialogReturnFocus) && dialogReturnFocus.getClientRects().length) {
+      dialogReturnFocus.focus();
+    } else {
+      pauseButton.focus();
+    }
+    dialogReturnFocus = null;
+  }
 
   function cloneValves() {
     return valveBlueprint.map(function (valve) {
@@ -271,6 +288,8 @@
       window.CryoAudio.playTone(channel === "cyan" ? 245 : 210, 0.12);
     }
     renderDualValves();
+    var rotatedButton = document.querySelector('[data-dual-valve="' + channel + ':' + index + '"]');
+    if (rotatedButton) rotatedButton.focus();
     updateDualHud(true);
   }
 
@@ -287,6 +306,8 @@
       window.CryoAudio.playTone(245, 0.12);
     }
     renderValves();
+    var rotatedButton = document.querySelector('[data-valve="' + index + '"]');
+    if (rotatedButton) rotatedButton.focus();
     updateValveStatus();
     updateHud(true);
   }
@@ -395,12 +416,17 @@
     document.getElementById("game-score").textContent = String(Math.floor(score)).padStart(5, "0");
     document.getElementById("purity-value").textContent = Math.round(purity) + "%";
     document.getElementById("purity-fill").style.width = Math.max(0, purity) + "%";
+    document.getElementById("purity-meter").setAttribute("aria-valuenow", String(Math.round(purity)));
     document.getElementById("temperature-value").textContent = Math.round(temperature) + "°";
-    document.getElementById("temperature-fill").style.width = Math.min(100, Math.max(0, temperature) / gameConfig.maximumFlaskTemperature * 100) + "%";
+    var temperaturePercent = Math.min(100, Math.max(0, temperature) / gameConfig.maximumFlaskTemperature * 100);
+    document.getElementById("temperature-fill").style.width = temperaturePercent + "%";
+    document.getElementById("temperature-meter").setAttribute("aria-valuenow", String(Math.round(temperaturePercent)));
     document.getElementById("temperature-note").textContent = temperature >= gameConfig.maximumFlaskTemperature * 0.82 ? "COOLING RECOMMENDED" : "COOL BELOW " + gameConfig.maximumFlaskTemperature + "°";
     document.getElementById("timer-note").textContent = timeRemaining < 20 ? "THE WINTER IS CLOSING IN" : "KEEP THE PRESSURE STEADY";
     document.getElementById("coolant-count").textContent = coolantCharges + " charge" + (coolantCharges === 1 ? "" : "s") + " · −" + gameConfig.coolantReduction + "°";
-    document.getElementById("cool-button").disabled = stage !== "running" || coolantCharges <= 0 || temperature <= gameConfig.minimumFlaskTemperature + 11;
+    var coolButton = document.getElementById("cool-button");
+    coolButton.setAttribute("aria-label", "Release coolant to lower flask temperature; " + coolantCharges + " coolant charges remaining");
+    coolButton.disabled = stage !== "running" || coolantCharges <= 0 || temperature <= gameConfig.minimumFlaskTemperature + 11;
     document.getElementById("condensation-label").textContent = condensation >= 0.98 ? "DISTILLED" : Math.round(condensation * 100) + "%";
     document.getElementById("flask-liquid").setAttribute("d", liquidPath());
     document.getElementById("pipe-laboratory").classList.toggle("is-hot", temperature >= gameConfig.maximumFlaskTemperature * 0.82);
@@ -536,14 +562,18 @@
       var purityLabel = Math.round(lane.purity) + "%";
       document.getElementById(key + "-purity").textContent = purityLabel;
       document.getElementById(key + "-purity-fill").style.width = purePercent + "%";
+      document.getElementById(key + "-purity-meter").setAttribute("aria-valuenow", String(Math.round(purePercent)));
       document.getElementById(key + "-temperature").textContent = Math.round(lane.temperature) + "°";
       document.getElementById(key + "-temperature-fill").style.width = tempPercent + "%";
+      document.getElementById(key + "-temperature-meter").setAttribute("aria-valuenow", String(Math.round(tempPercent)));
       document.getElementById(key + "-fill").textContent = Math.round(lane.fill * 100) + "%";
       document.getElementById(key + "-liquid").setAttribute("d", dualLiquidPath(lane.fill));
       document.getElementById(key + "-coolant").textContent = String(lane.coolantCharges);
       document.getElementById(key + "-cool").disabled = stage !== "running" || lane.coolantCharges <= 0 || lane.temperature <= gameConfig.minimumFlaskTemperature + 8;
+      document.getElementById(key + "-cool").setAttribute("aria-label", "Cool the " + channel + " flask; " + lane.coolantCharges + " coolant charges remaining");
       var toggle = document.getElementById(key + "-supply");
       toggle.setAttribute("aria-pressed", String(lane.active));
+      toggle.setAttribute("aria-label", channel.charAt(0).toUpperCase() + channel.slice(1) + " supply " + (lane.active ? "on. Turn off supply." : "off. Turn on supply."));
       toggle.textContent = lane.active ? "ON" : "OFF";
       toggle.classList.toggle("is-on", lane.active);
       toggle.classList.toggle("is-off", !lane.active);
@@ -627,13 +657,23 @@
 
   function showTutorial(initial) {
     if (initial) tutorialIndex = 0;
+    if (document.getElementById("tutorial-overlay").hidden) {
+      var focusedElement = document.activeElement;
+      var gameScreen = document.querySelector('.screen[data-screen="game"]');
+      var pauseOverlay = document.getElementById("pause-overlay");
+      dialogReturnFocus = gameScreen.contains(focusedElement) || pauseOverlay.contains(focusedElement)
+        ? focusedElement
+        : pauseButton;
+    }
     document.getElementById("tutorial-overlay").hidden = false;
     document.getElementById("pause-overlay").hidden = true;
     renderTutorialPage();
+    focusDialog(document.getElementById("tutorial-overlay"));
   }
 
   function renderTutorialPage() {
     var page = tutorialPages[tutorialIndex];
+    var moveFocusToStart = document.activeElement === document.getElementById("tutorial-next");
     document.getElementById("tutorial-title").textContent = page.title;
     document.getElementById("tutorial-copy").textContent = page.copy;
     document.getElementById("tutorial-step-label").textContent = "0" + (tutorialIndex + 1) + " / 03";
@@ -645,6 +685,9 @@
       dot.classList.toggle("is-current", index === tutorialIndex);
       dot.classList.toggle("is-complete", index < tutorialIndex);
     });
+    if (moveFocusToStart && document.getElementById("tutorial-next").hidden) {
+      document.getElementById("tutorial-start").focus();
+    }
   }
 
   function continueFromTutorial() {
@@ -652,11 +695,13 @@
     if (tutorialReturnStage === "paused") {
       stage = "paused";
       document.getElementById("pause-overlay").hidden = false;
+      focusDialog(document.getElementById("pause-overlay"));
       return;
     }
     if (tutorialReturnStage === "running" && !isFirstRun) {
       stage = "running";
       lastFrame = performance.now();
+      restoreDialogFocus();
       scheduleFrame();
       return;
     }
@@ -665,6 +710,7 @@
     lastFrame = performance.now();
     window.CryoAudio.playTone(440, 0.22);
     updateCurrentHud(true);
+    restoreDialogFocus();
     scheduleFrame();
   }
 
@@ -676,6 +722,8 @@
     pauseButton.setAttribute("aria-label", "Resume game");
     pauseButton.textContent = "▶";
     updateCurrentHud(true);
+    dialogReturnFocus = pauseButton;
+    focusDialog(document.getElementById("pause-overlay"));
   }
 
   function resume() {
@@ -685,6 +733,7 @@
     lastFrame = performance.now();
     pauseButton.setAttribute("aria-label", "Pause game");
     pauseButton.textContent = "Ⅱ";
+    restoreDialogFocus();
     scheduleFrame();
   }
 
@@ -699,6 +748,10 @@
 
   function restart() {
     if (!currentLevel) return;
+    dialogReturnFocus = null;
+    document.getElementById("tutorial-overlay").hidden = true;
+    document.getElementById("pause-overlay").hidden = true;
+    document.getElementById("result-overlay").hidden = true;
     if (dualMode) {
       resetDualState();
       renderDualValves();
@@ -708,6 +761,7 @@
       lastFrame = performance.now();
       pauseButton.setAttribute("aria-label", "Pause game");
       pauseButton.textContent = "Ⅱ";
+      pauseButton.focus();
       updateDualHud(true);
       scheduleFrame();
       window.CryoUI.showToast("Both circuits have been reset. Balance the twin supplies again.");
@@ -722,6 +776,7 @@
     lastFrame = performance.now();
     pauseButton.setAttribute("aria-label", "Pause game");
     pauseButton.textContent = "Ⅱ";
+    pauseButton.focus();
     updateHud(true);
     scheduleFrame();
     window.CryoUI.showToast("The chamber has been reset. Find the route again.");
@@ -732,6 +787,8 @@
     document.getElementById("tutorial-overlay").hidden = true;
     document.getElementById("pause-overlay").hidden = true;
     document.getElementById("result-overlay").hidden = false;
+    dialogReturnFocus = document.activeElement;
+    focusDialog(document.getElementById("result-overlay"));
     var resultDialog = document.querySelector(".game-dialog--result");
     resultDialog.classList.toggle("is-victory", won);
     resultDialog.classList.toggle("is-defeat", !won);
@@ -803,6 +860,7 @@
     document.getElementById("tutorial-overlay").hidden = true;
     document.getElementById("pause-overlay").hidden = true;
     document.getElementById("result-overlay").hidden = true;
+    dialogReturnFocus = null;
   }
 
   function handleAction(action) {
